@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Birthday Bubu 🧸💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500;600;700&family=Sacramento&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pink1:#ffe0ec;--pink2:#ffb6d5;--pink3:#ff8cc6;--pink4:#ff69b4;--rose:#e8a0bf;--blush:#fce4ec;--cream:#fff5f7;--deep:#c2185b;--gold:#d4a574;--soft:#f8bbd0}
+html,body{width:100%;overflow-x:hidden;font-family:'Quicksand',sans-serif;background:var(--cream)}
+body{-webkit-tap-highlight-color:transparent}
+
+/* BACKGROUND */
+.float-hearts{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.float-hearts .h{position:absolute;opacity:.3;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(110vh) rotate(0);opacity:0}10%{opacity:.3}90%{opacity:.3}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
+.bg-pattern{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;background:radial-gradient(circle at 20% 80%,rgba(255,182,213,.4) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(255,224,236,.6) 0%,transparent 50%),linear-gradient(135deg,#fff5f7,#ffe0ec 30%,#ffb6d5 60%,#fce4ec 100%);display:none}
+.bg-pattern::before{content:'';position:absolute;top:0;left:0;width:200%;height:200%;background:repeating-linear-gradient(45deg,transparent,transparent 35px,rgba(255,182,213,.08) 35px,rgba(255,182,213,.08) 70px);animation:bgShift 30s linear infinite}
+@keyframes bgShift{to{transform:translate(-50%,-50%)}}
+
+/* PAGE SYSTEM — critical: only .active is visible */
+.page{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:2rem 1.2rem;overflow:hidden}
+.page.active{display:flex}
+
+/* SHARED */
+.next-btn{background:linear-gradient(135deg,var(--pink3),var(--pink4));color:#fff;border:none;padding:.8rem 2rem;border-radius:50px;font-family:'Quicksand',sans-serif;font-weight:600;font-size:1rem;cursor:pointer;margin-top:2rem;box-shadow:0 4px 20px rgba(255,105,180,.4);transition:all .3s;z-index:5}
+.next-btn:active{transform:scale(.95)}
+.sticker-img{position:absolute;pointer-events:none;z-index:1}
+.envelope-tap{font-family:'Caveat',cursive;font-size:1rem;color:var(--rose);text-align:center;animation:pulse 1.5s ease-in-out infinite;margin-top:1rem}
+@keyframes pulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.fade-in{animation:fadeIn 1s ease-out forwards}
+@keyframes fadeIn{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+.fade-in-delay{animation:fadeIn 1s ease-out .5s forwards;opacity:0}
+.letter-popup{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:100;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(5px)}
+.letter-popup.show{display:flex}
+@keyframes letterSlide{0%{transform:translateY(100px) scale(.8);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+.letter-content,.final-letter-content{background:linear-gradient(180deg,#fffaf5,#fff5f0);width:100%;max-width:360px;max-height:80vh;border-radius:16px;padding:2rem 1.5rem;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;animation:letterSlide .8s cubic-bezier(.34,1.56,.64,1)}
+.letter-content::before,.final-letter-content::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:repeating-linear-gradient(transparent,transparent 27px,rgba(200,180,180,.2) 28px);pointer-events:none;border-radius:16px}
+.letter-close{position:absolute;top:10px;right:14px;font-size:1.5rem;color:var(--rose);cursor:pointer;z-index:5;background:none;border:none}
+.letter-deco,.final-deco{text-align:center;font-size:1.5rem;margin:1rem 0}
+.letter-date{font-family:'Caveat',cursive;font-size:.9rem;color:var(--rose);text-align:right;margin-bottom:1rem}
+.letter-body,.apology-body{font-family:'Caveat',cursive;font-size:1.15rem;color:#5a3d4a;line-height:1.8;position:relative;z-index:1}
+.letter-body p,.apology-body p{margin-bottom:1rem}
+
+/*========== PAGE 0: CANDLE ==========*/
+#page0{background:linear-gradient(180deg,#1a0a1e,#2d1033 40%,#3d1545)}
+#page0 *{color:#fff}
+.candle-bg-emojis{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.candle-bg-emojis .emo{position:absolute;opacity:.25;animation:emoFloat linear infinite}
+@keyframes emoFloat{0%{transform:translateY(0) scale(1) rotate(0)}50%{transform:translateY(-30px) scale(1.1) rotate(10deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
+.candle-sticker{position:absolute;pointer-events:none;z-index:2}
+.candle-area{display:flex;flex-direction:column;align-items:center;gap:1.5rem;z-index:3;position:relative}
+.candle-text{font-family:'Dancing Script',cursive;font-size:1.5rem;text-align:center;color:var(--pink2)!important;text-shadow:0 0 20px rgba(255,182,213,.5);line-height:1.6}
+.candle-container{position:relative;width:60px;height:160px;margin:1rem auto}
+.candle-body{position:absolute;bottom:0;width:60px;height:130px;background:linear-gradient(90deg,#f8bbd0,#fff,#f8bbd0);border-radius:8px 8px 0 0;box-shadow:0 0 20px rgba(248,187,208,.3)}
+.candle-stripe{position:absolute;width:100%;height:4px;background:rgba(255,105,180,.3);border-radius:2px}
+.candle-stripe:nth-child(1){top:30px}.candle-stripe:nth-child(2){top:50px}.candle-stripe:nth-child(3){top:70px}.candle-stripe:nth-child(4){top:90px}
+.flame-wrapper{position:absolute;top:-45px;left:50%;transform:translateX(-50%);transition:all .5s}
+.flame{width:20px;height:35px;background:radial-gradient(ellipse at bottom,#ff0,#ff6600,#ff000080,transparent);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:flicker .3s ease-in-out infinite alternate;filter:blur(1px)}
+.flame-glow{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:80px;height:80px;background:radial-gradient(circle,rgba(255,200,50,.3),transparent);border-radius:50%;animation:glowPulse 1s ease-in-out infinite alternate}
+@keyframes flicker{0%{transform:scale(1) rotate(-2deg)}100%{transform:scale(1.1,1.15) rotate(2deg)}}
+@keyframes glowPulse{0%{opacity:.5;transform:translateX(-50%) scale(1)}100%{opacity:1;transform:translateX(-50%) scale(1.2)}}
+.flame-wrapper.blown .flame{animation:blowOut .5s forwards}
+.flame-wrapper.blown .flame-glow{animation:glowOut .5s forwards}
+@keyframes blowOut{to{height:0;width:0;opacity:0}}
+@keyframes glowOut{to{opacity:0;transform:translateX(-50%) scale(0)}}
+.countdown{font-family:'Dancing Script',cursive;font-size:4rem;color:var(--pink3)!important;text-shadow:0 0 30px var(--pink4);min-height:5rem;display:flex;align-items:center;justify-content:center}
+.countdown span{animation:countPop .5s ease-out}
+@keyframes countPop{0%{transform:scale(2);opacity:0}100%{transform:scale(1);opacity:1}}
+.smoke{position:absolute;width:4px;height:4px;background:rgba(200,200,200,.6);border-radius:50%;animation:smokeRise 1.5s ease-out forwards;opacity:0}
+@keyframes smokeRise{0%{opacity:.6;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-80px) scale(3) translateX(20px)}}
+.wish-text{font-family:'Caveat',cursive;font-size:1.3rem;text-align:center;opacity:0;transition:opacity 1s;margin-top:1rem;color:var(--pink2)!important}
+.wish-text.show{opacity:1}
+
+/*========== PAGE 1: BIRTHDAY ==========*/
+.bday-title{font-family:'Sacramento',cursive;font-size:2.8rem;color:var(--deep);text-align:center;text-shadow:2px 2px 4px rgba(0,0,0,.1);animation:titleGlow 2s ease-in-out infinite alternate;line-height:1.3}
+@keyframes titleGlow{0%{text-shadow:2px 2px 4px rgba(0,0,0,.1)}100%{text-shadow:2px 2px 20px rgba(194,24,92,.3)}}
+.bday-subtitle{font-family:'Caveat',cursive;font-size:1.3rem;color:var(--rose);margin-top:.5rem;text-align:center}
+.envelope-container{position:relative;width:280px;height:200px;margin:2rem auto;cursor:pointer;perspective:800px}
+.envelope-back{position:absolute;width:100%;height:100%;background:linear-gradient(135deg,#f8d7e3,#f0b8cc);border-radius:8px;box-shadow:0 8px 30px rgba(194,24,92,.2)}
+.envelope-flap{position:absolute;top:0;left:0;width:100%;height:50%;background:linear-gradient(180deg,#f0b8cc,#e8a0bf);clip-path:polygon(0 0,50% 100%,100% 0);transform-origin:top center;transition:transform .8s cubic-bezier(.4,0,.2,1);z-index:2;border-radius:8px 8px 0 0}
+.envelope-container.open .envelope-flap{transform:rotateX(180deg)}
+.envelope-heart{position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);font-size:2rem;z-index:3;transition:all .8s}
+.envelope-container.open .envelope-heart{opacity:0;transform:translate(-50%,-50%) scale(0)}
+
+/*========== PAGE 2: CELEBRATION ==========*/
+#page2{background:linear-gradient(180deg,#fff0f5,#ffe0ec,#ffd6e7)}
+.deco-element{position:absolute;pointer-events:none;z-index:1}
+.deco-element.gift{animation:giftBounce 2s ease-in-out infinite}
+@keyframes giftBounce{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+.deco-element.star{animation:starTwinkle 1.5s ease-in-out infinite alternate}
+@keyframes starTwinkle{0%{opacity:.3;transform:scale(.8)}100%{opacity:1;transform:scale(1.2)}}
+.deco-element.ribbon-d{animation:ribbonSway 3s ease-in-out infinite alternate}
+@keyframes ribbonSway{0%{transform:rotate(-8deg)}100%{transform:rotate(8deg)}}
+.confetti-container{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.confetti{position:absolute;animation:confettiFall linear infinite}
+@keyframes confettiFall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.banner-text-row{font-family:'Dancing Script',cursive;font-size:1.6rem;font-weight:700;color:var(--deep);text-shadow:1px 1px 0 #fff;background:linear-gradient(90deg,rgba(255,255,255,.7),rgba(255,240,245,.9),rgba(255,255,255,.7));padding:4px 20px;border-radius:30px;display:inline-block}
+.bubu-dudu-img{width:260px;max-width:75vw;margin:0 auto;filter:drop-shadow(0 8px 20px rgba(0,0,0,.15))}
+.bubu-dudu-img img{width:100%;height:auto;border-radius:16px}
+.marquee-section{width:100%;overflow:hidden;margin-top:2rem;position:relative;z-index:3}
+.marquee-track{display:flex;gap:12px;animation:marqueeScroll 40s linear infinite;width:max-content}
+.marquee-photo{width:150px;height:150px;border-radius:12px;border:3px solid #fff;box-shadow:0 4px 15px rgba(0,0,0,.12);overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,var(--pink1),var(--blush));display:flex;align-items:center;justify-content:center}
+.marquee-photo img{width:100%;height:100%;object-fit:cover}
+.marquee-photo .placeholder-txt{font-family:'Caveat';color:var(--deep);font-size:.85rem;text-align:center;padding:.5rem}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/*========== PAGE 3: POSTCARDS ==========*/
+#page3{background:linear-gradient(180deg,#fff5f7,#ffe8f0)}
+.postcard-title{font-family:'Sacramento',cursive;font-size:2.2rem;color:var(--deep);text-align:center;margin-bottom:.5rem}
+.postcard-sub{font-family:'Caveat',cursive;font-size:1.1rem;color:var(--rose);text-align:center;margin-bottom:2rem}
+.postcards-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:100%;max-width:360px;z-index:2;position:relative}
+.postcard{perspective:600px;height:200px;cursor:pointer}
+.postcard-inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+.postcard.flipped .postcard-inner{transform:rotateY(180deg)}
+.postcard-front,.postcard-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;box-shadow:0 6px 20px rgba(194,24,92,.15)}
+.postcard-front{background:linear-gradient(135deg,#fff,#fce4ec);border:2px dashed var(--pink2)}
+.postcard-year{font-family:'Sacramento',cursive;font-size:2.5rem;color:var(--deep)}
+.postcard-label{font-family:'Caveat',cursive;font-size:.9rem;color:var(--rose);margin-top:.3rem}
+.postcard-icon{font-size:2rem;margin-bottom:.3rem}
+.postcard-back{background:linear-gradient(135deg,#fffaf5,#fff0f5);transform:rotateY(180deg);border:2px solid var(--pink2)}
+.postcard-back p{font-family:'Caveat',cursive;font-size:.95rem;color:#5a3d4a;line-height:1.5;text-align:center}
+.postcard-back .pc-emoji{font-size:1.5rem;margin-bottom:.3rem}
+
+/*========== PAGE 4: ALBUM ==========*/
+#page4{background:linear-gradient(180deg,#fff5f7,#ffe0ec);padding:2rem .8rem}
+.album-wrap{position:relative;width:280px;max-width:80vw;aspect-ratio:.75/1;margin:0 auto;perspective:1200px;z-index:3}
+.album-stack{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+/* Every layer is absolutely positioned, stacked */
+.album-layer{position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:left center;transition:transform .8s cubic-bezier(.4,0,.2,1);cursor:pointer;border-radius:4px 12px 12px 4px;backface-visibility:hidden;overflow:hidden}
+.album-layer.flipped{transform:rotateY(-170deg);pointer-events:none}
+/* Front cover */
+.album-front-cover{z-index:20;background:linear-gradient(135deg,#e8a0bf,#c2185b);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:4px 4px 20px rgba(0,0,0,.25)}
+.album-front-cover .acv-icon{font-size:2rem;margin-bottom:.8rem}
+.album-front-cover .acv-title{font-family:'Sacramento',cursive;font-size:1.8rem;color:#fff;text-align:center;text-shadow:1px 1px 3px rgba(0,0,0,.2);line-height:1.3}
+.album-front-cover .acv-sub{font-family:'Caveat',cursive;font-size:.9rem;color:rgba(255,255,255,.8);margin-top:.5rem}
+/* Inner pages */
+.album-inner-page{background:linear-gradient(180deg,#fffaf5,#fff5f0);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.2rem;box-shadow:2px 2px 12px rgba(0,0,0,.1)}
+.album-inner-page::before{content:'';position:absolute;left:0;top:0;width:8px;height:100%;background:linear-gradient(90deg,rgba(0,0,0,.06),transparent)}
+.aip-photo{width:75%;aspect-ratio:1;border-radius:10px;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.1);overflow:hidden;background:linear-gradient(135deg,var(--blush),var(--pink1));display:flex;align-items:center;justify-content:center;margin-bottom:.8rem}
+.aip-photo img{width:100%;height:100%;object-fit:cover}
+.aip-photo .ph{font-family:'Caveat';font-size:.85rem;color:var(--deep);text-align:center}
+.aip-text{font-family:'Caveat',cursive;font-size:.9rem;color:#5a3d4a;text-align:center;line-height:1.6}
+.aip-num{position:absolute;bottom:8px;right:14px;font-family:'Caveat';font-size:.75rem;color:var(--rose)}
+/* Back cover */
+.album-back-cover{z-index:0;background:linear-gradient(135deg,#c2185b,#e8a0bf);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;border-radius:4px 12px 12px 4px;box-shadow:-2px 2px 15px rgba(0,0,0,.15)}
+.album-back-cover .back-txt{font-family:'Caveat',cursive;font-size:1rem;color:rgba(255,255,255,.9);text-align:center;line-height:1.6}
+.album-back-cover .back-emoji{font-size:2rem;margin-bottom:.8rem}
+/* Spine edge */
+.album-spine-edge{position:absolute;left:0;top:0;width:8px;height:100%;background:linear-gradient(90deg,#a0506e,#c87090);border-radius:4px 0 0 4px;z-index:21;pointer-events:none}
+
+.album-hint{font-family:'Caveat',cursive;font-size:.95rem;color:var(--rose);text-align:center;margin-top:1rem;animation:pulse 1.5s infinite}
+.album-nav{display:flex;gap:1rem;margin-top:.8rem;z-index:5}
+.album-nav button{background:var(--pink2);color:#fff;border:none;padding:.5rem 1.2rem;border-radius:30px;font-family:'Quicksand';font-size:.85rem;cursor:pointer;font-weight:600}
+.album-nav button:active{transform:scale(.95)}
+
+/*========== PAGE 5: FINAL ==========*/
+#page5{background:linear-gradient(180deg,#fff5f7,#ffe0ec,#ffd1e8)}
+.final-title{font-family:'Sacramento',cursive;font-size:2rem;color:var(--deep);text-align:center;margin-bottom:1rem}
+.final-envelope{position:relative;width:300px;height:210px;margin:1rem auto;cursor:pointer;perspective:800px}
+.final-env-back{position:absolute;width:100%;height:100%;background:linear-gradient(135deg,#e8c4d4,#d4a0b8);border-radius:10px;box-shadow:0 10px 40px rgba(194,24,92,.25)}
+.final-env-flap{position:absolute;top:0;left:0;width:100%;height:50%;background:linear-gradient(180deg,#d4a0b8,#c890a8);clip-path:polygon(0 0,50% 100%,100% 0);transform-origin:top;transition:transform .8s cubic-bezier(.4,0,.2,1);z-index:2;border-radius:10px 10px 0 0}
+.final-envelope.open .final-env-flap{transform:rotateX(180deg)}
+.final-env-heart{position:absolute;top:28%;left:50%;transform:translate(-50%,-50%);z-index:3;font-size:2.5rem;transition:all .8s}
+.final-envelope.open .final-env-heart{opacity:0;transform:translate(-50%,-50%) scale(0)}
+
+/* QUIZ */
+.quiz-section{margin-top:2rem;text-align:center;z-index:5;position:relative;width:100%;max-width:340px}
+.quiz-box{background:rgba(255,255,255,.85);border-radius:20px;padding:1.5rem;box-shadow:0 8px 30px rgba(194,24,92,.15);border:2px solid var(--pink2);animation:letterSlide .5s ease-out}
+.quiz-question{font-family:'Caveat',cursive;font-size:1.3rem;color:var(--deep);margin-bottom:1.2rem;line-height:1.4}
+.quiz-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.quiz-btn{padding:.6rem 1.5rem;border-radius:50px;font-family:'Quicksand';font-weight:600;font-size:.9rem;cursor:pointer;transition:all .3s;border:2px solid var(--pink3)}
+.quiz-btn.yes{background:linear-gradient(135deg,var(--pink3),var(--pink4));color:#fff;border-color:var(--pink4)}
+.quiz-btn.no{background:#fff;color:var(--deep);border-color:var(--pink2)}
+.quiz-btn:active{transform:scale(.93)}
+.quiz-emoji{font-size:3rem;margin-bottom:.8rem}
+.quiz-final{font-family:'Caveat',cursive;font-size:1.2rem;color:var(--deep);line-height:1.5}
+
+@keyframes sparkleAnim{0%{transform:scale(0) rotate(0);opacity:1}50%{transform:scale(1) rotate(180deg);opacity:.8}100%{transform:scale(0) rotate(360deg);opacity:0}}
+@media(max-width:380px){.bday-title{font-size:2.2rem}.album-wrap{width:250px}}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--blush)}::-webkit-scrollbar-thumb{background:var(--pink3);border-radius:4px}
+</style>
+</head>
+<body>
+<div class="float-hearts" id="floatHearts"></div>
+<div class="bg-pattern" id="bgPattern"></div>
+
+<!-- ==================== PAGE 0: CANDLE ==================== -->
+<div class="page active" id="page0">
+<div class="candle-bg-emojis" id="candleBgEmojis"></div>
+<div class="candle-sticker" style="top:8%;left:5%;width:70px;height:70px"><span style="font-size:2.5rem;opacity:.5">🐻</span></div>
+<div class="candle-sticker" style="top:12%;right:5%;width:70px;height:70px"><span style="font-size:2.5rem;opacity:.5">🐼</span></div>
+<div class="candle-sticker" style="bottom:15%;left:8%;width:60px;height:60px"><span style="font-size:2rem;opacity:.4">💗</span></div>
+<div class="candle-sticker" style="bottom:12%;right:8%;width:60px;height:60px"><span style="font-size:2rem;opacity:.4">🌸</span></div>
+<div class="candle-sticker" style="top:40%;left:3%;width:50px;height:50px"><span style="font-size:1.8rem;opacity:.3">✨</span></div>
+<div class="candle-sticker" style="top:35%;right:3%;width:50px;height:50px"><span style="font-size:1.8rem;opacity:.3">🎀</span></div>
+<div class="candle-area">
+<div class="candle-text">✨ Make a wish ✨<br><span style="font-size:1.1rem;opacity:.8">and blow the candle<br>in 3 seconds...</span></div>
+<div class="candle-container">
+<div class="flame-wrapper" id="flameWrapper"><div class="flame-glow"></div><div class="flame"></div></div>
+<div class="candle-body"><div class="candle-stripe"></div><div class="candle-stripe"></div><div class="candle-stripe"></div><div class="candle-stripe"></div></div>
+</div>
+<div class="countdown" id="countdown"></div>
+<div class="wish-text" id="wishText">🌟 May all your wishes come true, Bubu 🌟</div>
+</div>
+<!-- NO BUTTON HERE — auto transitions -->
+</div>
+
+<!-- ==================== PAGE 1: BIRTHDAY ==================== -->
+<div class="page" id="page1">
+<div class="sticker-img" style="top:5%;left:3%;width:60px;opacity:.5"><span style="font-size:2rem">🎀</span></div>
+<div class="sticker-img" style="top:3%;right:5%;width:55px;opacity:.5"><span style="font-size:2rem">🌸</span></div>
+<div class="sticker-img" style="bottom:18%;left:5%;width:50px;opacity:.4"><span style="font-size:1.8rem">💗</span></div>
+<div class="sticker-img" style="bottom:15%;right:8%;width:55px;opacity:.4"><span style="font-size:1.8rem">🌷</span></div>
+<div class="fade-in" style="z-index:2;position:relative">
+<div class="bday-title">Happy 21st Birthday<br>BUBU 🧸</div>
+<div class="bday-subtitle">🌸 my sweetest cupcake 🌸</div>
+</div>
+<div class="envelope-container fade-in-delay" id="envelope1" onclick="openEnvelope()">
+<div><div class="envelope-back"></div><div class="envelope-flap"></div><div class="envelope-heart">💌</div></div>
+</div>
+<div class="envelope-tap" id="envTap">💗 open the envelope 💗</div>
+<div class="letter-popup" id="letterPopup">
+<div class="letter-content">
+<button class="letter-close" onclick="closeLetter()">&times;</button>
+<div class="letter-date">June 8th, 2026 💕</div>
+<div class="letter-deco">🌸 💌 🌸</div>
+<div class="letter-body">
+<p>My dearest Bubu,</p>
+<p>Happy 21st birthday to the most beautiful soul I've ever known. Today is your day, and even though I'm not there beside you, my heart is right there with you — beating for you, always. 💗</p>
+<p>You are the kind of magic that makes ordinary days feel like the most beautiful adventures. Your smile is the sunrise I look forward to, and your laugh is the melody that plays in my heart on repeat. 🌷</p>
+<p>I wish I could be there to see your face light up, to hold your hand, to tell you in person how incredibly special you are. But even across all this distance, my love for you knows no boundaries. 🦋</p>
+<p>May this year bring you everything your heart desires — all the happiness, all the love, all the dreams coming true. You deserve the entire universe, Bubu. 🌙✨</p>
+<p>I love you more than words could ever say.</p>
+<p style="text-align:right;font-family:'Sacramento',cursive;font-size:1.5rem;color:var(--deep)">Forever yours 💕</p>
+</div>
+<div class="letter-deco">🎀 🌸 🎀</div>
+</div>
+</div>
+<button class="next-btn" onclick="goToPage(2)">Ready for your birthday surprise? 🎁</button>
+</div>
+
+<!-- ==================== PAGE 2: CELEBRATION ==================== -->
+<div class="page" id="page2">
+<div class="confetti-container" id="confetti"></div>
+<div class="deco-element gift" style="left:5%;top:8%;font-size:2rem">🎁</div>
+<div class="deco-element star" style="right:8%;top:5%;font-size:1.5rem">⭐</div>
+<div class="deco-element ribbon-d" style="left:8%;top:20%;font-size:2rem">🎀</div>
+<div class="deco-element gift" style="right:5%;top:18%;font-size:1.5rem;animation-delay:.5s">🎁</div>
+<div class="deco-element star" style="left:15%;top:4%;font-size:1.2rem;animation-delay:1s">💫</div>
+<div class="deco-element star" style="right:15%;top:10%;font-size:1.3rem;animation-delay:.3s">✨</div>
+<div class="deco-element ribbon-d" style="right:3%;top:28%;font-size:1.5rem;animation-delay:.8s">🎀</div>
+<div class="deco-element" style="left:3%;bottom:25%;font-size:1.5rem;opacity:.4">🌸</div>
+<div class="deco-element" style="right:3%;bottom:20%;font-size:1.5rem;opacity:.4">🌷</div>
+<div style="position:absolute;top:15px;left:0;width:100%;text-align:center;z-index:2"><div class="banner-text-row">🎉 Happy Birthday Bubu 🎉</div></div>
+<div class="celebration-scene fade-in" style="position:relative;z-index:3;text-align:center;margin-top:90px">
+<div class="bubu-dudu-img"><img src="REPLACE_WITH_BUBU_DUDU_IMAGE_URL" alt="Bubu and Dudu" onerror="this.parentElement.innerHTML='<div style=\'padding:2rem;text-align:center;font-family:Caveat;color:var(--deep);font-size:1.1rem\'>📷 Replace src with your Bubu Dudu image URL</div>'"></div>
+<div style="font-family:'Caveat',cursive;font-size:1.1rem;color:var(--deep);margin-top:.8rem">🎵 "Happy Birthday to you, Happy Birthday dear Bubu..." 🎵</div>
+</div>
+<div class="marquee-section"><div class="marquee-track" id="marqueeTrack"></div></div>
+<button class="next-btn" onclick="goToPage(3)" style="position:relative;z-index:10">This is for you 🎁 →</button>
+</div>
+
+<!-- ==================== PAGE 3: POSTCARDS ==================== -->
+<div class="page" id="page3">
+<div class="sticker-img" style="top:3%;left:3%;width:70px;opacity:.4"><span style="font-size:2.5rem">🎀</span></div>
+<div class="sticker-img" style="top:5%;right:3%;width:65px;opacity:.35"><span style="font-size:2.2rem">🌸</span></div>
+<div class="sticker-img" style="bottom:12%;left:2%;width:70px;opacity:.35"><span style="font-size:2.5rem">💗</span></div>
+<div class="sticker-img" style="bottom:8%;right:3%;width:65px;opacity:.4"><span style="font-size:2.2rem">🌷</span></div>
+<div class="sticker-img" style="top:40%;left:1%;width:50px;opacity:.25"><span style="font-size:1.8rem">🦋</span></div>
+<div class="sticker-img" style="top:45%;right:1%;width:50px;opacity:.25"><span style="font-size:1.8rem">✨</span></div>
+<div class="postcard-title fade-in">This is for U 🎁</div>
+<div class="postcard-sub fade-in-delay">Our 4 years together... tap each to reveal 💕</div>
+<div class="postcards-grid">
+<div class="postcard" onclick="this.classList.toggle('flipped')"><div class="postcard-inner"><div class="postcard-front"><div class="postcard-icon">🌱</div><div class="postcard-year">2023</div><div class="postcard-label">Year One</div></div><div class="postcard-back"><div class="pc-emoji">🦋</div><p>The year we found each other. Every first — first date, first laugh together, first "I love you." You turned a stranger into my whole world. 💗</p></div></div></div>
+<div class="postcard" onclick="this.classList.toggle('flipped')"><div class="postcard-inner"><div class="postcard-front"><div class="postcard-icon">🌸</div><div class="postcard-year">2024</div><div class="postcard-label">Year Two</div></div><div class="postcard-back"><div class="pc-emoji">🌙</div><p>We grew deeper. Through late-night calls, silly fights, and making up — we learned what real love feels like. You became my safe place. 🤍</p></div></div></div>
+<div class="postcard" onclick="this.classList.toggle('flipped')"><div class="postcard-inner"><div class="postcard-front"><div class="postcard-icon">🌻</div><div class="postcard-year">2025</div><div class="postcard-label">Year Three</div></div><div class="postcard-back"><div class="pc-emoji">🔥</div><p>Distance tried to test us. But every storm only proved we're stronger together. My love grew deeper with every challenge. 🌷</p></div></div></div>
+<div class="postcard" onclick="this.classList.toggle('flipped')"><div class="postcard-inner"><div class="postcard-front"><div class="postcard-icon">💎</div><div class="postcard-year">2026</div><div class="postcard-label">Year Four</div></div><div class="postcard-back"><div class="pc-emoji">💫</div><p>Here we are. Through the silence, the tears, the distance — my heart still screams your name. You are my forever, Bubu. Always. 💕</p></div></div></div>
+</div>
+<button class="next-btn" onclick="goToPage(4)">Our Sweet Memories 📸 →</button>
+</div>
+
+<!-- ==================== PAGE 4: ALBUM ==================== -->
+<div class="page" id="page4">
+<div class="sticker-img" style="top:3%;right:5%;width:55px;opacity:.4"><span style="font-size:2rem">🎀</span></div>
+<div class="sticker-img" style="top:5%;left:5%;width:50px;opacity:.4"><span style="font-size:1.8rem">💗</span></div>
+
+<div class="album-wrap">
+<div class="album-stack" id="albumStack">
+<!-- Back cover (z-index 0 — always at the bottom) -->
+<div class="album-back-cover album-layer" style="z-index:0;pointer-events:none;cursor:default">
+<div class="back-emoji">💕🤝</div>
+<div class="back-txt">Let's fill this album<br>with our endless<br>memories together...<br><br>🌸 forever & always 🌸<br><br><span style="font-family:'Sacramento',cursive;font-size:1.3rem">~ Bubu & Dudu ~</span></div>
+</div>
+<!-- Page 8 (bottommost page) -->
+<div class="album-inner-page album-layer" id="ap7" style="z-index:1" onclick="flipAlbumPage(7)">
+<div class="aip-photo"><div class="ph">📷 Photo 8</div></div>
+<div class="aip-text">Replace with your text.<br>My heart is always yours.<br>Happy Birthday my love. 🎂</div>
+<div class="aip-num">8</div>
+</div>
+<!-- Page 7 -->
+<div class="album-inner-page album-layer" id="ap6" style="z-index:2" onclick="flipAlbumPage(6)">
+<div class="aip-photo"><div class="ph">📷 Photo 7</div></div>
+<div class="aip-text">Replace with your text.<br>This is just beginning.<br>Forever more to come. 🌙</div>
+<div class="aip-num">7</div>
+</div>
+<!-- Page 6 -->
+<div class="album-inner-page album-layer" id="ap5" style="z-index:3" onclick="flipAlbumPage(5)">
+<div class="aip-photo"><div class="ph">📷 Photo 6</div></div>
+<div class="aip-text">Replace with your text.<br>You're my favorite chapter.<br>In the story of my life. 🦋</div>
+<div class="aip-num">6</div>
+</div>
+<!-- Page 5 -->
+<div class="album-inner-page album-layer" id="ap4" style="z-index:4" onclick="flipAlbumPage(4)">
+<div class="aip-photo"><div class="ph">📷 Photo 5</div></div>
+<div class="aip-text">Replace with your text.<br>Little things matter most.<br>Every second is gold. ✨</div>
+<div class="aip-num">5</div>
+</div>
+<!-- Page 4 -->
+<div class="album-inner-page album-layer" id="ap3" style="z-index:5" onclick="flipAlbumPage(3)">
+<div class="aip-photo"><div class="ph">📷 Photo 4</div></div>
+<div class="aip-text">Replace with your text.<br>A memory that smiles.<br>Makes her heart melt. 💗</div>
+<div class="aip-num">4</div>
+</div>
+<!-- Page 3 -->
+<div class="album-inner-page album-layer" id="ap2" style="z-index:6" onclick="flipAlbumPage(2)">
+<div class="aip-photo"><div class="ph">📷 Photo 3</div></div>
+<div class="aip-text">Replace with your text.<br>How this moment felt.<br>How much she means. 🌷</div>
+<div class="aip-num">3</div>
+</div>
+<!-- Page 2 -->
+<div class="album-inner-page album-layer" id="ap1" style="z-index:7" onclick="flipAlbumPage(1)">
+<div class="aip-photo"><div class="ph">📷 Photo 2</div></div>
+<div class="aip-text">Replace with your text.<br>Something cute here.<br>She'll love this. 🌸</div>
+<div class="aip-num">2</div>
+</div>
+<!-- Page 1 (topmost page) -->
+<div class="album-inner-page album-layer" id="ap0" style="z-index:8" onclick="flipAlbumPage(0)">
+<div class="aip-photo"><div class="ph">📷 Photo 1</div></div>
+<div class="aip-text">Replace with your text.<br>A sweet memory here.<br>And another one. 💕</div>
+<div class="aip-num">1</div>
+</div>
+<!-- Front cover (topmost — what you see first) -->
+<div class="album-front-cover album-layer" id="albumCover" style="z-index:20" onclick="flipAlbumPage(-1)">
+<div class="acv-icon">📸</div>
+<div class="acv-title">Our Sweetest<br>Memories</div>
+<div class="acv-sub">💕 tap to open 💕</div>
+</div>
+</div>
+<div class="album-spine-edge"></div>
+</div>
+
+<div class="album-hint" id="albumHint">💕 tap the cover to open 💕</div>
+<div class="album-nav" id="albumNav" style="display:none">
+<button onclick="albumPrev()">← Back</button>
+<button onclick="albumNext()">Next →</button>
+</div>
+<button class="next-btn" onclick="goToPage(5)">One last thing... 💌</button>
+</div>
+
+<!-- ==================== PAGE 5: FINAL + QUIZ ==================== -->
+<div class="page" id="page5">
+<div class="sticker-img" style="top:3%;left:3%;width:65px;opacity:.35"><span style="font-size:2.2rem">💔</span></div>
+<div class="sticker-img" style="top:5%;right:5%;width:60px;opacity:.35"><span style="font-size:2rem">🥺</span></div>
+<div class="sticker-img" style="bottom:15%;left:3%;width:65px;opacity:.3"><span style="font-size:2.2rem">🌷</span></div>
+<div class="sticker-img" style="bottom:10%;right:5%;width:60px;opacity:.3"><span style="font-size:2rem">🌸</span></div>
+<div class="sticker-img" style="top:35%;left:1%;width:45px;opacity:.2"><span style="font-size:1.5rem">💗</span></div>
+<div class="sticker-img" style="top:40%;right:1%;width:45px;opacity:.2"><span style="font-size:1.5rem">🎀</span></div>
+<div class="final-title fade-in">Before you go... 💌</div>
+<div style="font-family:'Caveat',cursive;font-size:1.1rem;color:var(--rose);text-align:center;margin-bottom:1rem" class="fade-in-delay">I have something to say from the bottom of my heart...</div>
+<div class="final-envelope" id="finalEnvelope" onclick="openFinalEnvelope()">
+<div class="final-env-back"></div><div class="final-env-flap"></div><div class="final-env-heart">💌</div>
+</div>
+<div class="envelope-tap" id="finalEnvTap">💗 open the envelope 💗</div>
+<div class="letter-popup" id="finalLetterPopup">
+<div class="final-letter-content">
+<button class="letter-close" onclick="closeFinalLetter()">&times;</button>
+<div class="letter-date" style="font-family:'Caveat';color:var(--rose)">From the deepest corner of my heart 🥀</div>
+<div class="final-deco">🥺 💔 🥺</div>
+<div class="apology-body">
+<p>My dearest Bubu,</p>
+<p>I know I've messed up. The questioning, the doubting, the ordering — none of that was love, and I see that now. I was so afraid of losing you that I did exactly the things that pushed you away. 💔</p>
+<p>You deserve someone who trusts you completely. Someone who lets you be free — to live your life, to be the beautiful independent soul that you are.</p>
+<p>I want to be that person. I CAN be that person. But I need one last chance. 🥺</p>
+<p><strong style="color:var(--deep)">You can do whatever you like, go with your friends, hang out with whoever makes you happy — but I want to be that person standing right beside you through it all. Give me one last chance to change myself. I promise you, I will.</strong></p>
+<p>I can't live without you. Every second without you feels like drowning. My mornings are empty. My nights are sleepless.</p>
+<p>Whatever happens, I will be there for you. With you. Always. 🤍</p>
+<p>I miss you. I miss us. I miss everything about you.</p>
+<p>Please come back to me. Let me make it right. 💕</p>
+<div class="final-deco">🌸 💗 🌸</div>
+<p style="text-align:center;font-family:'Caveat';font-size:1.2rem;color:var(--deep)">I love you more than you'll ever know.<br>Today, tomorrow, and every day after.</p>
+</div>
+<div style="font-family:'Sacramento',cursive;font-size:1.8rem;color:var(--deep);text-align:right;margin-top:1.5rem">Forever yours,<br>Your Dudu 🤎</div>
+</div>
+</div>
+<div class="quiz-section" id="quizSection"><div class="quiz-box" id="quizBox"></div></div>
+<div style="margin-top:1.5rem;text-align:center;font-family:'Caveat',cursive;font-size:1rem;color:var(--rose);z-index:2;position:relative">
+🌸 Happy 21st Birthday, my love 🌸<br><span style="font-size:.85rem;opacity:.7">~ made with all my love, just for you ~</span>
+</div>
+</div>
+
+<script>
+// === FLOATING HEARTS ===
+!function(){var c=document.getElementById('floatHearts'),items='💗💕🌸🎀✨💌🦋🌷🤍💫'.split('');for(var i=0;i<25;i++){var h=document.createElement('span');h.className='h';h.textContent=items[Math.random()*items.length|0];h.style.left=Math.random()*100+'%';h.style.animationDuration=(8+Math.random()*12)+'s';h.style.animationDelay=Math.random()*15+'s';h.style.fontSize=(.8+Math.random()*.8)+'rem';c.appendChild(h)}}();
+
+// === CANDLE BG EMOJIS ===
+!function(){var c=document.getElementById('candleBgEmojis'),e='✨💫⭐🌟💗🌸🎀💕🦋🌙'.split('');for(var i=0;i<20;i++){var s=document.createElement('span');s.className='emo';s.textContent=e[Math.random()*e.length|0];s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.fontSize=(1+Math.random()*1.5)+'rem';s.style.animationDuration=(3+Math.random()*4)+'s';s.style.animationDelay=Math.random()*3+'s';c.appendChild(s)}}();
+
+// === CONFETTI ===
+!function(){var c=document.getElementById('confetti'),cols=['#ff69b4','#ffb6d5','#fce4ec','#ff8cc6','#e8a0bf','#ffd700','#ff6b9d'];for(var i=0;i<40;i++){var p=document.createElement('div');p.className='confetti';p.style.left=Math.random()*100+'%';p.style.background=cols[Math.random()*cols.length|0];p.style.animationDuration=(3+Math.random()*4)+'s';p.style.animationDelay=Math.random()*5+'s';p.style.width=(4+Math.random()*8)+'px';p.style.height=(4+Math.random()*8)+'px';p.style.borderRadius=['50%','0','30%'][Math.random()*3|0];c.appendChild(p)}}();
+
+// === MARQUEE ===
+!function(){var t=document.getElementById('marqueeTrack');for(var r=0;r<2;r++)for(var i=1;i<=20;i++){var d=document.createElement('div');d.className='marquee-photo';d.innerHTML='<div class="placeholder-txt">📷 Photo '+i+'</div>';t.appendChild(d)}}();
+
+// === CANDLE (auto-transition, no button) ===
+var candleStarted=false;
+document.getElementById('page0').addEventListener('click',function(){
+  if(candleStarted)return;candleStarted=true;
+  var cd=document.getElementById('countdown'),count=3;
+  cd.innerHTML='<span>'+count+'</span>';
+  var iv=setInterval(function(){
+    count--;
+    if(count>0){cd.innerHTML='<span>'+count+'</span>'}
+    else{
+      clearInterval(iv);cd.innerHTML='<span>💨</span>';
+      document.getElementById('flameWrapper').classList.add('blown');
+      var fw=document.getElementById('flameWrapper');
+      for(var i=0;i<5;i++){var s=document.createElement('div');s.className='smoke';s.style.left=(25+Math.random()*10)+'px';s.style.top='-10px';s.style.animationDelay=i*.2+'s';fw.appendChild(s)}
+      document.getElementById('wishText').classList.add('show');
+      setTimeout(function(){goToPage(1)},3000);
+    }
+  },1000);
+});
+
+// === NAVIGATION ===
+function goToPage(n){
+  var pages=document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++) pages[i].classList.remove('active');
+  document.getElementById('page'+n).classList.add('active');
+  window.scrollTo(0,0);
+  document.getElementById('bgPattern').style.display=n===0?'none':'block';
+  if(n===5) initQuiz();
+}
+
+// === ENVELOPE 1 ===
+function openEnvelope(){document.getElementById('envelope1').classList.add('open');document.getElementById('envTap').style.display='none';setTimeout(function(){document.getElementById('letterPopup').classList.add('show')},800)}
+function closeLetter(){document.getElementById('letterPopup').classList.remove('show')}
+
+// === FINAL ENVELOPE ===
+function openFinalEnvelope(){document.getElementById('finalEnvelope').classList.add('open');document.getElementById('finalEnvTap').style.display='none';setTimeout(function(){document.getElementById('finalLetterPopup').classList.add('show')},800)}
+function closeFinalLetter(){document.getElementById('finalLetterPopup').classList.remove('show')}
+
+// === ALBUM — simple stack, flip one at a time from right to left ===
+var albumCurrentPage=-1; // -1 = cover showing
+var albumTotalPages=8; // 8 inner pages + cover
+var albumFlipOrder=['albumCover','ap0','ap1','ap2','ap3','ap4','ap5','ap6','ap7'];
+
+function flipAlbumPage(idx){
+  // idx=-1 means cover, 0-7 means pages
+  var orderIdx=idx+1;
+  var targetId=albumFlipOrder[orderIdx];
+  var el=document.getElementById(targetId);
+  if(el&&!el.classList.contains('flipped')){
+    el.classList.add('flipped');
+    albumCurrentPage=idx+1;
+    document.getElementById('albumHint').textContent='💕 tap page or use buttons 💕';
+    document.getElementById('albumNav').style.display='flex';
+    // If all pages flipped, show back cover message
+    if(albumCurrentPage>albumTotalPages-1){
+      document.getElementById('albumHint').textContent='💕 end of album — back cover 💕';
+    }
+  }
+}
+function albumNext(){
+  if(albumCurrentPage<albumTotalPages){
+    flipAlbumPage(albumCurrentPage);
+  }
+}
+function albumPrev(){
+  if(albumCurrentPage>-1){
+    albumCurrentPage--;
+    var targetId=albumFlipOrder[albumCurrentPage+1];
+    var el=document.getElementById(targetId);
+    if(el) el.classList.remove('flipped');
+    if(albumCurrentPage<0){
+      document.getElementById('albumHint').textContent='💕 tap the cover to open 💕';
+      document.getElementById('albumNav').style.display='none';
+    }
+  }
+}
+
+// === QUIZ ===
+var quizSteps=[
+{q:"Will you take me back? 🥺",emoji:"💕",yes:{label:"Yes 💗",goto:"happy1"},no:{label:"No 😢",goto:1}},
+{q:"Are you sure, Bubu? 🥺 Your Dudu is waiting...",emoji:"😢",yes:{label:"Yes, I'm sure",goto:2},no:{label:"Hmm let me think...",goto:"happy2"}},
+{q:"But... my heart is literally breaking right now 💔",emoji:"💔",yes:{label:"Okay fine, maybe...",goto:"happy3"},no:{label:"I don't care 😤",goto:3}},
+{q:"What if I promise to change everything? I'll prove it every single day 🥺",emoji:"🥺",yes:{label:"Prove it then",goto:"happy4"},no:{label:"Still no",goto:4}},
+{q:"Remember our first date? The way you smiled? I still get butterflies 🦋",emoji:"🌸",yes:{label:"That was special...",goto:"happy5"},no:{label:"Stop it 😭",goto:5}},
+{q:"I'll do ANYTHING. Name it. I'll change. I'll grow. I'll be who you deserve 😭",emoji:"😭",yes:{label:"Anything? 👀",goto:"happy6"},no:{label:"Goodbye...",goto:6}},
+{q:"You can't say goodbye to your Dudu 🐻 We're Bubu and Dudu... we're meant to be!",emoji:"🐻",yes:{label:"Ugh fine, yes 💗",goto:"happy7"},no:{label:"Watch me 😤",goto:7}},
+{q:"Too late! I'm already yours forever. You can't get rid of me 😤💕 Happy Birthday, my stubborn Bubu!",emoji:"🎂",yes:{label:"OKAY FINE YES 💗💗💗",goto:"happy8"},no:null}
+];
+var happyMsgs={
+happy1:{emoji:"🥺💗",text:"YAAAY!! I KNEW YOU WOULD!! 😭💕\nI love you sooooo much Bubu!!\nI promise I'll be the best for you.\nHappy Birthday my everything! 🎂🤍"},
+happy2:{emoji:"🥹💕",text:"I knew my Bubu can't resist her Dudu! 🐻💗\nThank you for thinking about it...\nI'll make every second worth it.\nI love you to the moon and back! 🌙"},
+happy3:{emoji:"😍🎉",text:"MAYBE IS GOOD ENOUGH FOR ME!! 🥺💗\nI'll turn that maybe into the happiest YES!\nYou won't regret this, I promise.\nMy heart is doing backflips rn! 🤸‍♂💕"},
+happy4:{emoji:"💪💗",text:"I WILL PROVE IT EVERY SINGLE DAY! 💕\nWatch me become the best version of myself.\nAll for you, all because of you.\nI love you endlessly, Bubu! 🌸"},
+happy5:{emoji:"🦋🥺",text:"SEE!! Those butterflies never left! 💕\nWe're meant for each other, Bubu.\nLet's make a million more memories.\nI love you more than yesterday! 🌷"},
+happy6:{emoji:"🎁💗",text:"ANYTHING AND EVERYTHING!! 💕\nYou name it, I'll do it.\nYou are my whole universe, Bubu.\nHappy Birthday to my queen! 👑🎂"},
+happy7:{emoji:"🐻🐼",text:"YESSS!! BUBU AND DUDU FOREVER!! 💕💕\nWe're the cutest couple ever!\nNothing can break us apart.\nI love you I love you I LOVE YOU! 🤍"},
+happy8:{emoji:"🎂💗🎉",text:"HAHAHA I TOLD YOU!! 😤💕\nYou're stuck with me FOREVER!\nHappy 21st Birthday, my love!\nHere's to forever with you. 🥂🤍\n\n~ Your annoying but loving Dudu 🐻🤎 ~"}
+};
+var quizInited=false;
+function initQuiz(){if(quizInited)return;quizInited=true;showQuizStep(0)}
+function showQuizStep(idx){
+  var s=quizSteps[idx],box=document.getElementById('quizBox');
+  var h='<div class="quiz-emoji">'+s.emoji+'</div><div class="quiz-question">'+s.q+'</div><div class="quiz-btns">';
+  h+='<button class="quiz-btn yes" onclick="quizAns(\''+s.yes.goto+'\')">'+s.yes.label+'</button>';
+  if(s.no) h+='<button class="quiz-btn no" onclick="quizAns(\''+s.no.goto+'\')">'+s.no.label+'</button>';
+  h+='</div>';box.innerHTML=h;box.style.animation='none';box.offsetHeight;box.style.animation='letterSlide .5s ease-out';
+}
+function quizAns(g){if(typeof g==='string'&&g.indexOf('happy')===0){showHappy(g);return}showQuizStep(parseInt(g))}
+function showHappy(k){
+  var m=happyMsgs[k],box=document.getElementById('quizBox');
+  box.innerHTML='<div class="quiz-emoji">'+m.emoji+'</div><div class="quiz-final">'+m.text.replace(/\n/g,'<br>')+'</div>';
+  box.style.animation='none';box.offsetHeight;box.style.animation='letterSlide .5s ease-out';
+  for(var i=0;i<30;i++){var s=document.createElement('div');s.style.cssText='position:fixed;left:'+Math.random()*100+'vw;top:-10px;width:'+(6+Math.random()*8)+'px;height:'+(6+Math.random()*8)+'px;background:'+['#ff69b4','#ffb6d5','#ffd700','#ff6b9d','#fce4ec'][Math.random()*5|0]+';border-radius:'+['50%','0','30%'][Math.random()*3|0]+';pointer-events:none;z-index:999;animation:confettiFall '+(2+Math.random()*3)+'s linear forwards';document.body.appendChild(s);setTimeout(function(el){el.remove()},5000,s)}
+}
+
+// === SPARKLE ON TAP ===
+document.addEventListener('click',function(e){for(var i=0;i<3;i++){var s=document.createElement('div');s.style.cssText='position:fixed;left:'+(e.clientX-5+Math.random()*10)+'px;top:'+(e.clientY-5+Math.random()*10)+'px;pointer-events:none;z-index:999;font-size:'+(0.6+Math.random()*.6)+'rem;animation:sparkleAnim '+(0.8+Math.random()*.5)+'s ease-out forwards';s.textContent='✨💗🌸⭐💫'.split('')[Math.random()*5|0];document.body.appendChild(s);setTimeout(function(el){el.remove()},1500,s)}});
+</script>
+</body>
+</html>
